@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <div class="card">
+            <div class="card-header">
+                <h3>Mobil Ödeme Sistemine Hoş Geldiniz</h3>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Hızlı ve Güvenli Ödeme Çözümü</h5>
+                <p class="card-text">Telefon numaranızı kullanarak kolayca nakit çekme işlemi yapabilirsiniz.</p>
+                <div class="row mt-4">
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded bg-light">
+                            <i class="fas fa-bolt fa-3x text-primary mb-3"></i>
+                            <h5>Hızlı İşlem</h5>
+                            <p>Anında para transferi</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded bg-light">
+                            <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
+                            <h5>Güvenli</h5>
+                            <p>Şifreli işlemler</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded bg-light">
+                            <i class="fas fa-percent fa-3x text-primary mb-3"></i>
+                            <h5>Düşük Komisyon</h5>
+                            <p>Sadece %10 komisyon</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    {% if 'user_id' not in session %}
+                    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-2">Hemen Başla</a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg">Giriş Yap</a>
+                    {% else %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg me-2">Dashboard</a>
+                    <a href="{{ url_for('withdraw') }}" class="btn btn-outline-primary btn-lg">Nakit Çek</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
